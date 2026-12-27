@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 45 25% 97%;
+        --foreground: 30 8% 7%;
+        --card: 0 0% 100%;
+        --card-foreground: 30 8% 7%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 30 8% 7%;
+        --primary: 216 100% 50%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 40 16% 92%;
+        --secondary-foreground: 30 8% 7%;
+        --muted: 40 16% 92%;
+        --muted-foreground: 35 7% 42%;
+        --accent: 216 100% 50%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 35 10% 88%;
+        --input: 35 10% 84%;
+        --ring: 216 100% 50%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+    ::selection {
+        background: #0066ff;
+        color: #ffffff;
+    }
+    :focus-visible {
+        outline: 2px solid #0066ff;
+        outline-offset: 2px;
+    }
+}
+
+@layer utilities {
+    .bg-blueprint {
+        background-image:
+            linear-gradient(rgba(20, 19, 17, 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(20, 19, 17, 0.045) 1px, transparent 1px);
+        background-size: 54px 54px;
+    }
+    .bg-blueprint-fine {
+        background-image:
+            linear-gradient(rgba(248, 247, 244, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(248, 247, 244, 0.05) 1px, transparent 1px);
+        background-size: 44px 44px;
+    }
+    .text-outline {
+        -webkit-text-stroke: 1px rgba(248, 247, 244, 0.22);
+        color: transparent;
+    }
+    .mask-line {
+        display: block;
+        overflow: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
